@@ -1,4 +1,4 @@
-/* 4人のおへや（公開用） v10.27 お客さん用（アプリ型用・1ファイル版）
+/* 4人のおへや（公開用） v10.28 お客さん用（アプリ型用・1ファイル版）
    このファイルを1つ読みこむだけで、画面づくりから3Dまで全部うごく。HTML側は空のページでよい。ブラウザーから外へは読みに行かない（window.RoomLive を true にした時だけ、値段を読みに行く。Museでは使わない）。 */
 (function(){
 if(window.__oheya)return;window.__oheya=true;
@@ -1099,7 +1099,7 @@ var scoreP=live(1150,625,function(g,w,h){var now=Date.now(),st=boardState(now),m
   g.font="bold 27px "+FONT;var tw=g.measureText(st[0]).width+44;pill(g,w-tw-24,19,tw,46,st[1],st[0],"bold 27px "+FONT);
   ms.forEach(function(k,i){var o=tally(k),x=17+i*(cw+14),m=x+cw/2,c=BC(k),won=win.indexOf(k)>=0;g.fillStyle=won?"#2c2a22":"#18213a";g.fillRect(x,98,cw,448);g.fillStyle=c;g.fillRect(x,98,cw,9);if(won){g.strokeStyle="#e9b949";g.lineWidth=5;g.strokeRect(x+2,100,cw-4,444);}
     g.textAlign="center";g.fillStyle="#fff";g.font="bold 44px "+FONT;g.fillText((won?"👑 ":"")+BM[k][0],m,145);
-    var v=shown(o);if(v){var q=SIDE[v.side],e=stateOf(v);g.globalAlpha=v.end==="x"?0.6:1;pill(g,m-134,177,116,48,q[1],q[0],"bold 26px "+FONT);pill(g,m-10,177,144,48,v.end||!v.fill?e[1]:"#ffffff",e[0],"bold 26px "+FONT);g.globalAlpha=1;}else{g.fillStyle="#6f7f9d";g.font="24px "+FONT;g.fillText("まだ エントリーなし",m,202);}
+    var v=shown(o);if(v){var q=SIDE[v.side],e=stateOf(v);g.globalAlpha=v.end==="x"?0.6:1;pill(g,m-134,177,116,48,q[1],q[0],"bold 26px "+FONT);pill(g,m-10,177,144,48,v.end||!v.fill?e[1]:"#ffffff",e[0],"bold 26px "+FONT);g.globalAlpha=1;}else{g.fillStyle="#6f7f9d";g.font="24px "+FONT;g.fillText(noTrade(),m,202);}
     [["E",v?v.e:null,"#ffffff"],["T",v?v.t:null,"#45d6ac"],["S",v?v.s:null,"#ff7f8c"]].forEach(function(q,j){var Y=272+j*66;g.textAlign="left";g.fillStyle=q[2];g.font="bold 40px "+FONT;g.fillText(q[0],x+20,Y);g.textAlign="right";g.font="bold "+(n>3?48:62)+"px "+FONT;g.fillText(px(q[1]),x+cw-18,Y,cw-76);});
     g.textAlign="center";g.fillStyle="#24304f";g.fillRect(x+16,448,cw-32,2);g.fillStyle="#dfe7f2";g.font="bold 26px "+FONT;g.fillText("今夜 "+o.e+"本  TP "+o.t+"  SL "+o.s,m,478,cw-20);g.fillStyle="#9fb0cc";g.font="23px "+FONT;g.fillText("合計 "+o.te+"本  TP "+o.tt+"  SL "+o.ts,m,516,cw-20);});
   var b=DATA.board,msg=!b?"きのうの結果が ここに出るよ":b.done?(win.length?"今夜の1位は "+win.map(function(k){return BM[k][0];}).join("・")+"！":"今夜は 1位なし。また明日！"):"E エントリー ・ T 利確の値段 ・ S 損切りの値段";g.textAlign="center";g.fillStyle=win.length?"#ffd66b":"#aebbd2";g.font=(win.length?"bold 36px ":"27px ")+FONT;g.fillText(msg,w/2,586);});
@@ -1112,7 +1112,8 @@ function lookNews(){follow=false;touchedCam=true;des.th=Math.round(des.th/(2*PI)
 var card=$("card"),cardK=null,cardT=0;
 function tradeLine(x){return hm(x.at)+" "+(x.sym?x.sym+" ":"")+SIDE[x.side][0];}
 function fillCard(k,box){var o=tally(k),t=E("div","cT",null,box);E("b",null,BM[k][0],t);E("small",null,boardState(Date.now())[0],t);var v=shown(o),n=E("div","cN",null,box);[["E",px(v?v.e:null),""],["T",px(v?v.t:null),"up"],["S",px(v?v.s:null),"dn"]].forEach(function(q){var d=E("div",q[2],null,n);E("small",null,q[0],d);E("strong",null,q[1],d);});
-  E("p",null,"今夜 "+o.e+"本 TP "+o.t+" SL "+o.s+"（BUY "+o.buy+"・SELL "+o.sell+"）　合計 "+o.te+"本 TP "+o.tt+" SL "+o.ts,box);var L=E("ul",null,null,box);o.list.slice().reverse().slice(0,view==="board"?12:4).forEach(function(x){var li=E("li",null,null,L);var sp=E("span",x.side==="buy"?"up":"dn",tradeLine(x),li);if(x.e!==null)E("small",null,"E "+px(x.e)+" → T "+px(x.t)+" / S "+px(x.s),sp);E("b",x.end==="t"?"up":x.end==="s"?"dn":"",stateOf(x)[0],li);});if(!o.list.length)E("li","no","まだ エントリーなし",L);}
+  E("p",null,"今夜 "+o.e+"本 TP "+o.t+" SL "+o.s+"（BUY "+o.buy+"・SELL "+o.sell+"）　合計 "+o.te+"本 TP "+o.tt+" SL "+o.ts,box);var L=E("ul",null,null,box);o.list.slice().reverse().slice(0,view==="board"?12:4).forEach(function(x){var li=E("li",null,null,L);var sp=E("span",x.side==="buy"?"up":"dn",tradeLine(x),li);if(x.e!==null)E("small",null,"E "+px(x.e)+" → T "+px(x.t)+" / S "+px(x.s),sp);E("b",x.end==="t"?"up":x.end==="s"?"dn":"",stateOf(x)[0],li);});if(!o.list.length)E("li","no",noTrade(),L);}
+function noTrade(){return DATA.board&&DATA.board.done===true?"今夜は 見送り":"まだ エントリーなし";}
 function drawCard(){var b=$("cardIn");b.textContent="";card.style.setProperty("--c",BC(cardK));fillCard(cardK,b);}
 function openCard(k){if(!DATA.board||members().indexOf(k)<0)return;cardK=k;drawCard();card.hidden=false;clearTimeout(cardT);cardT=setTimeout(closeCard,15000);}
 function closeCard(){card.hidden=true;cardK=null;}
