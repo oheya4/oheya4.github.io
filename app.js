@@ -1,4 +1,4 @@
-/* 4人のおへや（公開用） v10.28 お客さん用（アプリ型用・1ファイル版）
+/* 4人のおへや（公開用） v10.29 お客さん用（アプリ型用・1ファイル版）
    このファイルを1つ読みこむだけで、画面づくりから3Dまで全部うごく。HTML側は空のページでよい。ブラウザーから外へは読みに行かない（window.RoomLive を true にした時だけ、値段を読みに行く。Museでは使わない）。 */
 (function(){
 if(window.__oheya)return;window.__oheya=true;
@@ -1009,7 +1009,7 @@ function mapRows(){var k=MP.sym,L=MKT[mktOf(k)][1],i=L.indexOf(k);return [k,L[(i
 /* 今夜の地図：値段の名前と、なぜ大事か */
 var KM={pdh:["前の日の高値","きのう いちばん買われた所。上に抜けるか、はね返るか","#ff8f9b"],pdl:["前の日の安値","きのう いちばん売られた所。下に抜けるか、支えられるか","#7fe0c3"],pdc:["前の日の終値","きのうの終わり。上か下かで、今日の強さが分かる","#cfd8ea"],vwap:["VWAP","みんなの平均の値段。上なら買いが、下なら売りが強め","#6db7ff"],poc:["出来高の多い値段","いちばん取引された所。もどってきやすい","#d7a6ff"],round:["キリのいい数字","注文が集まりやすい所","#ffd45e"]};
 function mapOld(q){if(!q)return true;if(!q.now.base)return Date.now()-q.now.at>(window.RoomLive===true?10:45)*60000;var n=Date.now(),z=sess(n,12).filter(function(y){return y.b<=n;}).pop();return !!z&&z.k>q.date;}
-function near(x){var n=x.now&&x.now.v,o={up:null,dn:null};if(!n)return o;x.map.forEach(function(p){if(p.v>=n&&(!o.up||p.v<o.up.v))o.up=p;if(p.v<n&&(!o.dn||p.v>o.dn.v))o.dn=p;});return o;}
+function nearP(x){var n=x.now&&x.now.v,o={up:null,dn:null};if(!n)return o;x.map.forEach(function(p){if(p.v>=n&&(!o.up||p.v<o.up.v))o.up=p;if(p.v<n&&(!o.dn||p.v>o.dn.v))o.dn=p;});return o;}
 function twin(x,p){var th=PXS[SYM[x.sym][2]].th;return x.map.some(function(q){return q!==p&&Math.abs(q.v-p.v)<=th;});}
 function gap(v,n){return(v>=n?"+":"−")+fp(Math.round(Math.abs(v-n)*100)/100);}
 /* 近い順に n 段だけ残して、今の値段をはさむ */
@@ -1070,7 +1070,7 @@ function patrolNow(){return null;}
 /* 画面下のお知らせと、壁の大画面の1行 */
 var rkB=null;
 function infoTick(now){if(DATA.board!==rkB){rkB=DATA.board;board.paint();}var e=$("infoEv"),p=$("infoPt"),t=ev?"次の注目指標まで "+leftText(evLeft)+"（"+md(ev.at)+" "+hm(ev.at)+" "+ev.name+"）":"みんなや家具を さわってみてね";if(e.textContent!==t)e.textContent=t;$("info").className=ev&&evLeft<=10?"hot":ev&&evLeft<=30?"soon":"";
-  var x=rowOf(MP.sym),P0=PXS[SYM[MP.sym][2]],mt=P0.name+(P0.err?" の値段を じゅんび中":" 読みこみ中…"),ml="S&P500・ナスダック・ゴールド";if(x){var q=near(x);mt=P0.name+(x.now.base?" 前の日の終値 "+px(x.now.v)+"（"+nightText(x.date)+"）":" "+px(x.now.v)+"（"+hm(x.now.at)+"）");ml=[q.up?"↑ "+KM[q.up.k][0]+" "+gap(q.up.v,x.now.v):"",q.dn?"↓ "+KM[q.dn.k][0]+" "+gap(q.dn.v,x.now.v):""].filter(Boolean).join("　");}
+  var x=rowOf(MP.sym),P0=PXS[SYM[MP.sym][2]],mt=P0.name+(P0.err?" の値段を じゅんび中":" 読みこみ中…"),ml="S&P500・ナスダック・ゴールド";if(x){var q=nearP(x);mt=P0.name+(x.now.base?" 前の日の終値 "+px(x.now.v)+"（"+nightText(x.date)+"）":" "+px(x.now.v)+"（"+hm(x.now.at)+"）");ml=[q.up?"↑ "+KM[q.up.k][0]+" "+gap(q.up.v,x.now.v):"",q.dn?"↓ "+KM[q.dn.k][0]+" "+gap(q.dn.v,x.now.v):""].filter(Boolean).join("　");}
   if($("mapT").textContent!==mt)$("mapT").textContent=mt;if($("mapL").textContent!==ml)$("mapL").textContent=ml;
   var U=usNow(now),pv=!U?"":now>=U.open?"今夜の予告：いま 勝負中。結果は 2時すぎに出るよ":U.open-now<864e5?"今夜の予告：23時から作戦 ・ 米国株は "+hm(U.open)+" オープン"+(U.half?"（早じまいの日）":"")+" ・ 結果は 2時すぎ":"つぎの勝負は "+md(U.open)+" の夜";if(U&&now>=U.open){var hh=new Date(now).getHours();if(hh>=2&&hh<12)pv="今夜の勝負は おわり。まえの夜の成績を 見てね";}if($("infoPv").textContent!==pv)$("infoPv").textContent=pv;
   p.hidden=!DATA.updated;if(DATA.updated){var old=now-DATA.updated>36*3600000,u="最終更新 "+md(DATA.updated)+" "+hm(DATA.updated)+(old?"（古いよ）":"");if(p.textContent!==u)p.textContent=u;p.style.setProperty("--c",old?"#ef6f7c":"#3fc7a0");}}
