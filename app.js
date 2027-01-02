@@ -1,4 +1,4 @@
-/* 4人のおへや（公開用） v10.30 お客さん用（アプリ型用・1ファイル版）
+/* 4人のおへや（公開用） v10.31 お客さん用（アプリ型用・1ファイル版）
    このファイルを1つ読みこむだけで、画面づくりから3Dまで全部うごく。HTML側は空のページでよい。ブラウザーから外へは読みに行かない（window.RoomLive を true にした時だけ、値段を読みに行く。Museでは使わない）。 */
 (function(){
 if(window.__oheya)return;window.__oheya=true;
@@ -271,7 +271,7 @@ var pts=[],i;for(i=0;i<=60;i++){var u=i/60;pts.push(new V3(-1.8+4.56*u,2.17-0.1*
 add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,0.0035,5),wood,0,0,0,homeB,false);
 for(i=2;i<60;i+=3)ell(0.013,0.018,0.013,bulbM[i%3],pts[i].x,pts[i].y-0.02,pts[i].z,homeB,false);
 /* 時計 */
-var clk=new THREE.Group();clk.position.set(-1.62,1.86,-RD/2+0.03);wallB.add(clk);
+var clk=new THREE.Group();clk.position.set(-1.05,1.86,-RD/2+0.03);wallB.add(clk);
 cyl(0.14,0.14,0.035,woodL,0,0,0,clk).rotation.x=PI/2;cyl(0.122,0.122,0.04,white,0,0,0,clk).rotation.x=PI/2;
 for(i=0;i<12;i++){var tk=rbox(0.005,i%3?0.01:0.02,0.004,0.002,dark,Math.sin(i*PI/6)*0.103,Math.cos(i*PI/6)*0.103,0.021,clk,false);tk.rotation.z=-i*PI/6;}
 function hand(w,l,z){var g=new THREE.Group();clk.add(g);rbox(w,l,0.005,0.002,dark,0,l/2-0.012,z,g,false);return g;}
@@ -421,6 +421,49 @@ function furryGeo(g,color,x,y,z,par,len,den,face,belly){var base=add(g,mat(new T
 function furry(a,b,c,color,x,y,z,par,len,den,seg,face,belly){var g=new THREE.SphereGeometry(1,seg||30,Math.round((seg||30)*0.7));g.scale(a,b,c);return furryGeo(g,color,x,y,z,par,len,den,face,belly);}
 /* 毛足の長いラグ */
 (function(){var g=new THREE.CircleGeometry(0.68,64);g.rotateX(-PI/2);g.scale(1.2,1,1);var b=add(g,mat(0xe6d8c0,1),0.16,0.008,0.55,scene);b.castShadow=false;var im=shells(g,furMat(0xfff3df,0.034,120));im.renderOrder=1;b.add(im);})();
+
+/* ---------- 神棚（お稲荷さん）：本棚の上 ---------- */
+var kami=new THREE.Group(),kamiL=new THREE.MeshStandardMaterial({color:0xffe9c4,emissive:0xffb45c,emissiveIntensity:0.9,roughness:0.7});kami.position.set(-1.57,1.66,-RD/2);wallB.add(kami);
+(function(){var hin=wd(0xecd3a4),hin2=wd(0xd9b880),red=mat(0xd2402c,0.5),blk0=mat(0x2c2624,0.6),wht=mat(0xfffdf8,0.5),gold=mat(0xe0b040,0.35,0.55),fox=mat(0xfffaf2,0.75),pink=mat(0xe98d86,0.8),straw=fab(0xe2c886,"knit"),K=kami;
+  /* 棚板と受け木 */
+  rbox(0.68,0.024,0.24,0.006,hin,0,0,0.12,K);rbox(0.68,0.03,0.012,0.004,hin2,0,-0.022,0.226,K);[-0.24,0.24].forEach(function(x){rbox(0.022,0.09,0.17,0.006,hin2,x,-0.055,0.09,K);});
+  /* お社 */
+  var y=0.012;rbox(0.25,0.026,0.15,0.004,hin2,0,y+0.013,0.085,K);rbox(0.18,0.13,0.1,0.004,hin,0,y+0.09,0.075,K);[-0.088,0.088].forEach(function(x){cyl(0.007,0.007,0.135,hin2,x,y+0.092,0.132,K);});
+  [-0.034,0.034].forEach(function(x){rbox(0.062,0.1,0.006,0.002,hin2,x,y+0.082,0.127,K);rbox(0.044,0.05,0.003,0.001,wht,x,y+0.1,0.131,K,false);rbox(0.044,0.006,0.004,0.001,gold,x,y+0.05,0.131,K,false);});ell(0.006,0.006,0.004,gold,0,y+0.075,0.133,K,false);
+  [0,1].forEach(function(i){rbox(0.11,0.008,0.022,0.002,hin,0,y+0.03+i*0.007,0.168-i*0.014,K);});
+  [[1,0.036,0.13],[-1,0.036,0.13]].forEach(function(q){var a=rbox(0.3,0.014,0.125,0.004,hin2,0,y+0.19,0.079+q[0]*0.045,K);a.rotation.x=q[0]*0.62;});
+  rbox(0.31,0.018,0.022,0.004,hin,0,y+0.23,0.079,K);[-0.09,-0.03,0.03,0.09].forEach(function(x){cyl(0.007,0.007,0.05,gold,x,y+0.246,0.079,K).rotation.x=PI/2;});
+  [-0.14,0.14].forEach(function(x){[-1,1].forEach(function(q){var c=rbox(0.008,0.085,0.01,0.002,hin,x,y+0.25,0.079+q*0.012,K);c.rotation.x=q*0.5;});});
+  /* 赤い鳥居 */
+  var tz0=0.2;[-0.082,0.082].forEach(function(x){var p=cyl(0.0075,0.009,0.15,red,x,y+0.075,tz0,K);p.rotation.z=x>0?0.04:-0.04;cyl(0.0115,0.0125,0.014,blk0,x*1.035,y+0.007,tz0,K);});
+  rbox(0.188,0.011,0.011,0.003,red,0,y+0.118,tz0,K);rbox(0.215,0.013,0.016,0.003,red,0,y+0.149,tz0,K);rbox(0.24,0.009,0.02,0.003,blk0,0,y+0.16,tz0,K);
+  var pl=canvasTex(96,128,function(g,w,h){g.fillStyle="#2c2624";g.fillRect(0,0,w,h);g.strokeStyle="#e0b040";g.lineWidth=8;g.strokeRect(4,4,w-8,h-8);g.fillStyle="#ffe08a";g.font="bold 50px "+FONT;g.textAlign="center";g.textBaseline="middle";g.fillText("稲",w/2,38);g.fillText("荷",w/2,92);});
+  add(new THREE.PlaneGeometry(0.027,0.036),new THREE.MeshStandardMaterial({map:pl,roughness:0.7}),0,y+0.133,tz0+0.0095,K,false);
+  /* 白い狐 2匹（左は玉、右は巻物をくわえる） */
+  [-1,1].forEach(function(q){var g=new THREE.Group();g.position.set(q*0.186,y,0.155);g.rotation.y=-q*0.34;g.scale.setScalar(1.18);K.add(g);
+    rbox(0.07,0.014,0.085,0.004,hin2,0,0.007,-0.004,g);
+    var b=ell(0.024,0.04,0.026,fox,0,0.05,-0.004,g);b.rotation.x=0.22;ell(0.027,0.022,0.029,fox,0,0.032,-0.016,g);[-1,1].forEach(function(k){cyl(0.0065,0.0075,0.05,fox,k*0.012,0.038,0.022,g);ell(0.009,0.006,0.012,fox,k*0.012,0.018,0.027,g);});
+    ell(0.026,0.023,0.024,fox,0,0.101,0.006,g);ell(0.012,0.0095,0.021,fox,0,0.094,0.028,g);ell(0.0045,0.0038,0.0035,blk0,0,0.097,0.049,g,false);
+    [-1,1].forEach(function(k){var e=add(new THREE.ConeGeometry(0.0115,0.036,16),fox,k*0.0155,0.131,0.001,g);e.rotation.z=-k*0.2;e.scale.z=0.62;var n=add(new THREE.ConeGeometry(0.0068,0.024,12),pink,k*0.0155,0.128,0.0052,g,false);n.rotation.z=-k*0.2;n.scale.z=0.5;
+      var y0=rbox(0.0125,0.0026,0.003,0.001,blk0,k*0.0125,0.106,0.0272,g,false);y0.rotation.z=k*0.2;y0.rotation.y=k*0.35;ell(0.0035,0.002,0.002,red,k*0.0195,0.112,0.0225,g,false);});
+    /* 赤い前かけ */
+    var t=add(new THREE.TorusGeometry(0.0185,0.0042,8,24),red,0,0.081,0.007,g);t.rotation.x=PI/2-0.15;ell(0.02,0.021,0.007,red,0,0.065,0.0265,g);ell(0.0045,0.0045,0.0045,gold,0,0.079,0.0305,g,false);
+    /* しっぽ */
+    var c=new THREE.CatmullRomCurve3([new V3(0,0.026,-0.034),new V3(q*0.02,0.04,-0.054),new V3(q*0.034,0.075,-0.056),new V3(q*0.03,0.112,-0.05)]);for(var i=0;i<9;i++){var u=i/8,v=c.getPoint(u),rr=0.0085+0.0115*Math.sin(PI*Math.min(1,u*0.86+0.08));ell(rr,rr*1.1,rr,fox,v.x,v.y,v.z,g);}
+    if(q<0)ell(0.0075,0.0075,0.0075,gold,0,0.086,0.046,g,false);else{cyl(0.0045,0.0045,0.034,wht,0,0.0865,0.045,g,false).rotation.z=PI/2;cyl(0.0048,0.0048,0.006,red,0,0.0865,0.045,g,false).rotation.z=PI/2;}});
+  /* さかき */
+  [-0.285,0.285].forEach(function(x,i){cyl(0.013,0.017,0.045,wht,x,y+0.022,0.07,K);cyl(0.009,0.012,0.012,wht,x,y+0.05,0.07,K);bush(x,y+0.05,0.07,9,0.085,0.028,K,0.62,41+i);});
+  /* おそなえ：油あげ・お米・お水 */
+  [-0.052,0,0.052].forEach(function(x,i){cyl(0.02,0.014,0.007,wht,x,y+0.0035,0.224,K);if(i===1){[0,1].forEach(function(k){var a=rbox(0.026,0.007,0.019,0.003,mat(0xd99a45,0.85),0,y+0.0105+k*0.007,0.224,K);a.rotation.y=0.25-k*0.5;});}else if(i===0){var c=add(new THREE.ConeGeometry(0.013,0.013,20),wht,x,y+0.0135,0.224,K);}else cyl(0.009,0.008,0.016,wht,x,y+0.013,0.224,K);});
+  /* しめなわ と 紙垂 */
+  var pts2=[];for(var i=0;i<=16;i++){var u=i/16*2-1;pts2.push(new V3(u*0.29,0.315-0.035*(1-u*u),0.03));}var cv=new THREE.CatmullRomCurve3(pts2);
+  for(i=0;i<34;i++){var u=(i+0.5)/34,v=cv.getPoint(u),rr=0.0075+0.0085*Math.sin(PI*u);var o=ell(0.0125,rr,rr,straw,v.x,v.y,v.z,K);o.rotation.z=0.62;}
+  [-0.19,-0.065,0.065,0.19].forEach(function(x){var yy=0.315-0.035*(1-Math.pow(x/0.29,2))-0.012;[0,1,2].forEach(function(k){var a=rbox(0.018,0.024,0.0016,0.0006,wht,x+(k%2?0.011:0),yy-0.012-k*0.02,0.043+k*0.001,K);a.rotation.z=k%2?-0.22:0.22;});});
+  /* 小さな ちょうちん */
+  [-0.31,0.31].forEach(function(x){cyl(0.0012,0.0012,0.03,blk0,x,-0.026,0.212,K,false);ell(0.021,0.027,0.021,kamiL,x,-0.066,0.212,K);[-0.042,-0.092].forEach(function(z){cyl(0.012,0.012,0.006,blk0,x,z,0.212,K);});cyl(0.0035,0.001,0.018,red,x,-0.105,0.212,K,false);});
+})();
+furn("kami",kami);
+(function(){var h=new THREE.Mesh(new THREE.BoxGeometry(0.74,0.52,0.26),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));h.position.set(0,0.1,0.13);h.userData.act={act:"kami"};kami.add(h);hitFurn.push(h);})();
 
 /* ---------- 動かない家具をまとめて軽くする ---------- */
 (function(){
@@ -626,8 +669,14 @@ buttons.forEach(function(b){b.addEventListener("click",function(){var a=b.datase
 var ray=new THREE.Raycaster();
 function tap(e){if(!ready)return;var r=el.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);
   var h=ray.intersectObjects([].concat(CH[0].hit,CH[1].hit,CH[2].hit,CH[3].hit,gbot.hit,hitPC,hitFurn,wallR.visible?hitBoard:[],trade?hitNews:[]),false)[0];if(!h)return;var u=h.object.userData;if(u.news){lookNews();return;}if(u.wall){wallTap();return;}if(u.board){openSheet("board",$("vBoard"));return;}
-  if(u.bot){botTap();openCard("g");return;}
+  if(u.act&&u.act.act==="kami"){if(wallB.visible)pray();return;}if(u.bot){botTap();openCard("g");return;}
   if(u.who){closeCard();openCard(u.who.id);pick(u.who);greet(u.who,/rest|doze|curl/.test(u.who.st.mode)?"むにゃむにゃ…":sayOf(u.who),true);}else if(u.act)go(sel,u.act,true);}
+/* 神棚をさわると、近くまで寄って、選んでる子が手を合わせる */
+var KT=["ルールを 守れますように","みんなが 元気で いられますように","あせらず 待てますように","来てくれた人に いい日が 来ますように","ぐっすり 眠れますように"],kn=Math.floor(Math.random()*KT.length),kt=0,kc=document.createElement("canvas");kc.width=760;kc.height=150;
+var kx=new THREE.CanvasTexture(kc);kx.colorSpace=THREE.SRGBColorSpace;var kb=new THREE.Sprite(new THREE.SpriteMaterial({map:kx,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));kb.scale.set(0.62,0.1224,1);kb.renderOrder=9;kb.visible=false;kb.position.set(-1.57,1.475,-RD/2+0.25);scene.add(kb);
+function kSay(a,b){var g=kc.getContext("2d");g.clearRect(0,0,760,150);g.fillStyle="rgba(255,252,244,.96)";g.beginPath();if(g.roundRect)g.roundRect(6,6,748,138,46);else g.rect(6,6,748,138);g.fill();g.textAlign="center";g.textBaseline="middle";g.fillStyle="#a8432f";g.font="bold 34px "+FONT;g.fillText(a,380,44);g.fillStyle="#3b2c22";g.font="bold 44px "+FONT;g.fillText(b,380,99,710);kx.needsUpdate=true;kb.visible=true;}
+function pray(){var n=performance.now();follow=false;touchedCam=true;des.th=Math.round(des.th/(2*PI))*2*PI;des.ph=1.5;var a=camera.aspect;des.r=clampR(Math.max(1.16/a,1.38));des.t.set(-1.57,1.7,-RD/2+0.1);if(n<kt)return;kt=n+6500;
+  var c=sel,z=/rest|doze|curl/.test(c.st.mode);kamiL.emissiveIntensity=2.2;kSay(c.name,z?"むにゃ……":"パン、パン。");if(!z)greet(c,"パン、パン。",false);kn=(kn+1)%KT.length;var t=z?"（ねてるから、狐さんが 見ててくれるよ）":KT[kn];setTimeout(function(){kSay(c.name,t);if(!z)speak(c,t);},1700);setTimeout(function(){kb.visible=false;kamiL.emissiveIntensity=0.9;},6400);}
 function greet(c,t,heart){c.st.joy=1.6;c.st.heart=!!heart;speak(c,t);}
 /* 近くで会ったら、立ち止まってあいさつ */
 function meet(){var now=performance.now();for(var i=0;i<CH.length;i++)for(var j=i+1;j<CH.length;j++){var a=CH[i],b=CH[j];if(!/walk|idle/.test(a.st.mode)||!/walk|idle/.test(b.st.mode))continue;
