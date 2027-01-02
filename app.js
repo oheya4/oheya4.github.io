@@ -1,4 +1,4 @@
-/* 4人のおへや（公開用） v10.29 お客さん用（アプリ型用・1ファイル版）
+/* 4人のおへや（公開用） v10.30 お客さん用（アプリ型用・1ファイル版）
    このファイルを1つ読みこむだけで、画面づくりから3Dまで全部うごく。HTML側は空のページでよい。ブラウザーから外へは読みに行かない（window.RoomLive を true にした時だけ、値段を読みに行く。Museでは使わない）。 */
 (function(){
 if(window.__oheya)return;window.__oheya=true;
@@ -1073,7 +1073,7 @@ function infoTick(now){if(DATA.board!==rkB){rkB=DATA.board;board.paint();}var e=
   var x=rowOf(MP.sym),P0=PXS[SYM[MP.sym][2]],mt=P0.name+(P0.err?" の値段を じゅんび中":" 読みこみ中…"),ml="S&P500・ナスダック・ゴールド";if(x){var q=nearP(x);mt=P0.name+(x.now.base?" 前の日の終値 "+px(x.now.v)+"（"+nightText(x.date)+"）":" "+px(x.now.v)+"（"+hm(x.now.at)+"）");ml=[q.up?"↑ "+KM[q.up.k][0]+" "+gap(q.up.v,x.now.v):"",q.dn?"↓ "+KM[q.dn.k][0]+" "+gap(q.dn.v,x.now.v):""].filter(Boolean).join("　");}
   if($("mapT").textContent!==mt)$("mapT").textContent=mt;if($("mapL").textContent!==ml)$("mapL").textContent=ml;
   var U=usNow(now),pv=!U?"":now>=U.open?"今夜の予告：いま 勝負中。結果は 2時すぎに出るよ":U.open-now<864e5?"今夜の予告：23時から作戦 ・ 米国株は "+hm(U.open)+" オープン"+(U.half?"（早じまいの日）":"")+" ・ 結果は 2時すぎ":"つぎの勝負は "+md(U.open)+" の夜";if(U&&now>=U.open){var hh=new Date(now).getHours();if(hh>=2&&hh<12)pv="今夜の勝負は おわり。まえの夜の成績を 見てね";}if($("infoPv").textContent!==pv)$("infoPv").textContent=pv;
-  p.hidden=!DATA.updated;if(DATA.updated){var old=now-DATA.updated>36*3600000,u="最終更新 "+md(DATA.updated)+" "+hm(DATA.updated)+(old?"（古いよ）":"");if(p.textContent!==u)p.textContent=u;p.style.setProperty("--c",old?"#ef6f7c":"#3fc7a0");}}
+  p.hidden=!DATA.updated;if(DATA.updated){var old=now-DATA.updated>96*3600000,u="最終更新 "+md(DATA.updated)+" "+hm(DATA.updated)+(old?"（古いよ）":"");if(p.textContent!==u)p.textContent=u;p.style.setProperty("--c",old?"#ef6f7c":"#3fc7a0");}}
 function wallLine(g,w,x){var now=Date.now(),q=patrolNow(now);g.font="bold 25px "+FONT;g.textAlign="left";
   if(q){g.fillStyle=q.c;g.beginPath();g.arc(x+10,35,9,0,7);g.fill();g.fillStyle="#e8eef8";g.fillText(q.t,x+30,36);x+=60+g.measureText(q.t).width;}
   if(ev){g.fillStyle=evLeft<=10?"#ff9a70":"#ffcf80";g.fillText(hm(ev.at)+" "+ev.name+"（"+leftText(evLeft)+"）",x,36);}else if(!q){g.fillStyle="#8fa0bd";g.font="22px "+FONT;g.fillText("",x,36);}}
